@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <% videojuegos.forEach(juego => { %>
+        <a href="/producto/<%= juego.id %>">
+            <div class="card-inner">
+                <picture class="game-image">
+                    <img src="<%= juego.imagen %>" alt="" width="350" height="350">
+                </picture>
+                <h2 class="game-title"><%= juego.titulo %></h2>
+                <p class="game-desc"><%= juego.descripcion %></p>
+                <div class="game-cats">
+                    <% juego.categoria.forEach(categoria => { %>
+                        <span class="game-cat"><%= categoria %></span>
+                    <% }); %>
+                </div>
+                <h1 class="game-price"><%= juego.precio %></h1>
+            </div>
+        </a>+
+    <% }); %>
+        
+
+</body>
+</html>
